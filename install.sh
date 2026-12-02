@@ -195,32 +195,10 @@ done
 echo "  opencode: $HOME/.config/opencode/AGENTS.md"
 install_link "claude/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 
-# --- skills (Claude Code + OpenCode) ----------------------------------------
-
-echo
-echo "== skills =="
-
-# Skills in claude/skills/<id>/SKILL.md are symlinked into ~/.claude/skills/.
-# OpenCode discovers ~/.claude/skills/ as a compatibility source, so one set
-# of skill files serves both tools.
-#
-# Only skills present in the repo are managed. Existing entries in
-# ~/.claude/skills/ that don't correspond to a repo skill are left alone
-# (this includes ~/.claude/skills/synced/ and .trash/ which are Claude Code
-# internals, and project-managed symlinks like program-strategy -> <project>).
-if [ -d "$repo_root/claude/skills" ]; then
-  for skill_dir in "$repo_root"/claude/skills/*/; do
-    [ -d "$skill_dir" ] || continue
-    skill_id="$(basename "$skill_dir")"
-    # Skip Claude Code's own managed dirs if they ever appear in the repo.
-    case "$skill_id" in
-      synced|.trash) continue ;;
-    esac
-    install_subdir "claude/skills/$skill_id" "$HOME/.claude/skills/$skill_id"
-  done
-else
-  echo "  (no claude/skills/ in repo - skipping)"
-fi
+# Note: skills are intentionally NOT managed by this installer. Skills are
+# task-specific, often project-coupled, and maintained through different
+# workflows (skill-creator sessions, project repos, manual creation). Manage
+# them directly in ~/.claude/skills/ or via project-repo symlinks as needed.
 
 # --- done -------------------------------------------------------------------
 
