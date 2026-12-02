@@ -172,8 +172,10 @@ echo
 echo "== agent config (claude + opencode) =="
 
 # AGENTS.md = canonical. CLAUDE.md = one-line @AGENTS.md stub (Claude Code).
-# RTK.md = imported by AGENTS.md via @RTK.md.
-AGENT_FILES=(claude/AGENTS.md claude/CLAUDE.md claude/RTK.md)
+# RTK.md content is inlined into AGENTS.md (kept in the repo as reference but
+# no longer imported, since the @file syntax is Claude Code-specific and
+# OpenCode does not support it).
+AGENT_FILES=(claude/AGENTS.md claude/CLAUDE.md)
 
 # Claude Code profile dirs sharing the config.
 CLAUDE_DIRS=("$HOME/.claude")
