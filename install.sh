@@ -10,8 +10,8 @@
 # and independent of where the repo was cloned: moving the repo only requires
 # re-running this script, which re-points the single install-root layer.
 #
-#   ~/.gitconfig            -> ~/.config/dotfiles/.gitconfig      -> <repo>/.gitconfig
-#   ~/.claude/CLAUDE.md     -> ~/.config/dotfiles/claude/CLAUDE.md -> <repo>/claude/CLAUDE.md
+#   ~/.gitconfig            -> ~/.local/share/dotfiles/.gitconfig      -> <repo>/.gitconfig
+#   ~/.claude/CLAUDE.md     -> ~/.local/share/dotfiles/claude/CLAUDE.md -> <repo>/claude/CLAUDE.md
 #
 # Files with personal/machine-specific content use an overlay pattern: the
 # shared base is symlinked, and a gitignored sidecar in $HOME (*.local) holds
@@ -36,7 +36,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-install_root="${DOTFILES_INSTALL_ROOT:-$HOME/.config/dotfiles}"
+install_root="${DOTFILES_INSTALL_ROOT:-$HOME/.local/share/dotfiles}"
 
 with_profiles=true
 while [ $# -gt 0 ]; do
