@@ -152,6 +152,10 @@ install_link ".screenrc" "$HOME/.screenrc"
 # Overlay: shared base (aliases, settings) + per-machine identity/credentials.
 install_overlay ".gitconfig" "$HOME/.gitconfig" "$HOME/.gitconfig.local"
 
+# Direct symlink: the unified .bashrc. Optional ~/.bashrc.local hook at the
+# end of the base handles any future per-machine additions.
+install_link ".bashrc" "$HOME/.bashrc"
+
 # Vim: symlink the plugin dirs individually so runtime files like .netrwhist
 # stay in ~/.vim and never pollute the repo.
 install_subdir ".vim/autoload" "$HOME/.vim/autoload"
@@ -161,10 +165,11 @@ install_subdir ".vim/colors"    "$HOME/.vim/colors"
 # ipython: only profile_default is version-controlled.
 install_subdir ".ipython/profile_default" "$HOME/.ipython/profile_default"
 
-# NOTE: ~/.bashrc is intentionally NOT managed. It carries both OS defaults
-# (e.g. the stock Ubuntu /etc/skel .bashrc) and per-machine personal additions
-# that do not overlay cleanly onto the repo's standalone .bashrc. The repo's
-# .bashrc is kept as a reference; manage ~/.bashrc by hand if desired.
+# NOTE: ~/.bashrc is the canonical unified config, symlinked directly. An
+# optional ~/.bashrc.local (not version controlled) is sourced at the end of
+# the base for any future per-machine additions; most machines need none.
+
+echo
 
 # --- agent config (Claude Code + OpenCode) ----------------------------------
 
