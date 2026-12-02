@@ -27,4 +27,10 @@
     meld = difftool -t meld -dy
     hide = update-index --assume-unchanged
     unhide = update-index --no-assume-unchanged
-    tar = archive --format=tar --prefix=project/ HEAD 
+    tar = archive --format=tar --prefix=project/ HEAD
+
+# Per-machine overrides (git identity, credentials, URL rewrites).
+# ~/.gitconfig.local is NOT version controlled. Created automatically by
+# install.sh on first migration; a missing file is silently ignored by git.
+[include]
+    path = ~/.gitconfig.local

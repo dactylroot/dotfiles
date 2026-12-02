@@ -1,4 +1,7 @@
 termcapinfo xterm* ti@:te@
+setenv COLORTERM truecolor
+term screen-256color
+shell -$SHELL
 
 multiuser on    # enable multiple users in same session
 autodetach on   # autodetach session on hangup instead of terminating screen
