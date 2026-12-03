@@ -76,7 +76,7 @@ export PS2="\\"
 ###########
 if [ -x /usr/bin/dircolors ]; then
     # https://geoff.greer.fm/lscolors/
-    export LS_COLORS=di=34:ln=1;36:so=32;47:pi=1;33:ex=1;35:bd=32:cd=32:su=32:sg=32:tw=32:ow=32
+    export LS_COLORS="di=34:ln=1;36:so=32;47:pi=1;33:ex=1;35:bd=32:cd=32:su=32:sg=32:tw=32:ow=32"
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
     alias ls='ls --color=auto'
     #alias dir='dir --color=auto'
