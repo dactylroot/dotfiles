@@ -41,7 +41,7 @@ export DISPLAY=:0.0
 #################
 HISTCONTROL=ignoredups:ignorespace
 shopt -s histappend
-export HISTFILE="~/.bash_history"
+export HISTFILE="$HOME/.bash_history"
 export HISTSIZE=1000
 export HISTFILESIZE=1000
 
